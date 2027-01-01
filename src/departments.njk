@@ -14,12 +14,12 @@ usesChart: true
 
 <div class="chart-box">
   <canvas id="dept-bar" data-chart="bar" height="110"></canvas>
-  <script type="application/json" id="dept-bar-data">{{ budgets.charts.departmentBar | dump | safe }}</script>
+  <script type="application/json" id="dept-bar-data">{{ budgets.charts.departmentBar | jsonScript | safe }}</script>
 </div>
 
 <div class="chart-box">
   <canvas id="total-trend" data-chart="line" height="90"></canvas>
-  <script type="application/json" id="total-trend-data">{{ budgets.charts.totalTrend | dump | safe }}</script>
+  <script type="application/json" id="total-trend-data">{{ budgets.charts.totalTrend | jsonScript | safe }}</script>
 </div>
 
 <h2 class="section-head">What Each Department Does</h2>

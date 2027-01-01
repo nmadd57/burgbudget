@@ -19,7 +19,7 @@ usesChart: true
 <div class="chart-box">
   <canvas id="dept-item-trend" data-chart="line" height="90"></canvas>
   <script type="application/json" id="dept-item-trend-data">
-    {{ { labels: dept.history | pluck("fiscalYear"), series: [ { label: dept.name, values: dept.history | pluck("value") } ] } | dump | safe }}
+    {{ { labels: dept.history | pluck("fiscalYear"), series: [ { label: dept.name, values: dept.history | pluck("value") } ] } | jsonScript | safe }}
   </script>
 </div>
 

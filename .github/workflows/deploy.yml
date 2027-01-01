@@ -4,6 +4,11 @@ on:
   push:
     branches: [main, fitchburg-spending-tracker-8edwi7]
   workflow_dispatch: {}
+  # Pushes made with GITHUB_TOKEN don't trigger "push", so the weekly data
+  # refresh has to start the deploy this way.
+  workflow_run:
+    workflows: ["Refresh civic data"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -16,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

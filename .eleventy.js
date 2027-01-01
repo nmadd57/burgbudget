@@ -32,6 +32,10 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("md", (value) => (value ? md.renderInline(String(value)) : ""));
 
+  // JSON for inline <script> blocks. Labels come from parsed PDFs, so "<" is
+  // escaped to stop a value from closing the script element.
+  eleventyConfig.addFilter("jsonScript", (value) => JSON.stringify(value).replace(/</g, "\\u003c"));
+
   eleventyConfig.addFilter("dateline", (iso) => {
     if (!iso) return "";
     return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });

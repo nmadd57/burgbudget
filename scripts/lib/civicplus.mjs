@@ -1,5 +1,5 @@
 import * as cheerio from "cheerio";
-import { fetchText } from "./http.mjs";
+import { fetchText, assertSourceOrigin } from "./http.mjs";
 
 const BASE = "https://www.fitchburgma.gov";
 
@@ -35,5 +35,6 @@ export async function resolveArchiveFileUrl(adid) {
     redirect: "follow",
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} resolving ADID=${adid}`);
+  assertSourceOrigin(res.url);
   return res.url;
 }

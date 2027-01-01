@@ -22,7 +22,7 @@ usesChart: true
 <div class="chart-box">
   <canvas id="cat-trend" data-chart="line" height="90"></canvas>
   <script type="application/json" id="cat-trend-data">
-    {{ { labels: category.history | pluck("fiscalYear"), series: [ { label: category.label, values: category.history | pluck("value") } ] } | dump | safe }}
+    {{ { labels: category.history | pluck("fiscalYear"), series: [ { label: category.label, values: category.history | pluck("value") } ] } | jsonScript | safe }}
   </script>
 </div>
 

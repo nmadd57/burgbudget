@@ -13,12 +13,12 @@ usesChart: true
 
 <div class="chart-box">
   <canvas id="rev-pie" data-chart="doughnut" height="140"></canvas>
-  <script type="application/json" id="rev-pie-data">{{ budgets.charts.revenueBreakdown | dump | safe }}</script>
+  <script type="application/json" id="rev-pie-data">{{ budgets.charts.revenueBreakdown | jsonScript | safe }}</script>
 </div>
 
 <div class="chart-box">
   <canvas id="rev-trend" data-chart="line" height="90"></canvas>
-  <script type="application/json" id="rev-trend-data">{{ budgets.charts.revenueTrend | dump | safe }}</script>
+  <script type="application/json" id="rev-trend-data">{{ budgets.charts.revenueTrend | jsonScript | safe }}</script>
 </div>
 
 <h2 class="section-head">By Category</h2>
